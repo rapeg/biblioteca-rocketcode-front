@@ -1,0 +1,45 @@
+<div class="container mt-4" *ngIf="!loading; else cargando">
+  <h2>{{ idEstudiante ? 'Editar Estudiante' : 'Crear Estudiante' }}</h2>
+  
+  <form [formGroup]="estudianteForm" (ngSubmit)="guardarEstudiante()">
+
+    <div class="mb-3">
+      <label class="form-label">Nombre</label>
+      <input type="text" class="form-control" formControlName="nombre">
+      <div class="text-danger" *ngIf="estudianteForm.get('nombre')?.invalid && estudianteForm.get('nombre')?.touched">
+        El nombre es obligatorio.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Apellidos</label>
+      <input type="text" class="form-control" formControlName="apellido">
+      <div class="text-danger" *ngIf="estudianteForm.get('apellido')?.invalid && estudianteForm.get('apellido')?.touched">
+        El apellido es obligatorio.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Matricula</label>
+      <input type="matricula" class="form-control" formControlName="matricula">
+      <div class="text-danger" *ngIf="estudianteForm.get('matricula')?.invalid && estudianteForm.get('matricula')?.touched">
+        Ingresa una matricula válida.
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end">
+      <button type="button" class="btn btn-secondary me-2" (click)="cancelar()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="estudianteForm.invalid">
+        {{ idEstudiante ? 'Actualizar' : 'Crear' }}
+      </button>
+    </div>
+  </form>
+</div>
+
+<ng-template #cargando>
+  <div class="text-center mt-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+</ng-template>

@@ -1,0 +1,31 @@
+<div class="container mt-4">
+  <h2>Inventarios</h2>
+
+  <div *ngIf="loading" class="alert alert-info">Cargando inventarios...</div>
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <table class="table table-striped" *ngIf="!loading && inventarios.length">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>ID Libro</th>
+        <th>Cantidad</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let inv of inventarios">
+        <td>{{ inv.idInventario }}</td>
+        <td>{{ inv.idLibro }}</td>
+        <td>{{ inv.cantidad }}</td>
+        <td>
+          <a [routerLink]="['/inventarios/actualizar', inv.idInventario]" class="btn btn-primary btn-sm">Actualizar</a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && inventarios.length === 0" class="alert alert-warning">
+    No hay inventarios registrados.
+  </div>
+</div>

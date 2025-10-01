@@ -1,0 +1,42 @@
+<!-- crear-editar-prestamo.component.html -->
+<div class="container mt-4" *ngIf="!loading; else cargando">
+  <h2>{{ idPrestamo ? 'Editar Préstamo' : 'Crear Préstamo' }}</h2>
+
+  <form [formGroup]="prestamoForm" (ngSubmit)="guardarPrestamo()">
+    <div class="mb-3">
+      <label class="form-label">Estudiante</label>
+      <input type="number" class="form-control" formControlName="idEstudiante">
+      <div class="text-danger" *ngIf="prestamoForm.get('idEstudiante')?.invalid && prestamoForm.get('idEstudiante')?.touched">
+        Selecciona un estudiante válido.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Libro</label>
+      <input type="number" class="form-control" formControlName="idLibro">
+      <div class="text-danger" *ngIf="prestamoForm.get('idLibro')?.invalid && prestamoForm.get('idLibro')?.touched">
+        Selecciona un libro válido.
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Fecha Préstamo</label>
+      <input type="date" class="form-control" formControlName="fechaPrestamo">
+    </div>
+
+    <div class="d-flex justify-content-end">
+      <button type="button" class="btn btn-secondary me-2" (click)="cancelar()">Cancelar</button>
+      <button type="submit" class="btn btn-primary" [disabled]="prestamoForm.invalid">
+        {{ idPrestamo ? 'Actualizar' : 'Crear' }}
+      </button>
+    </div>
+  </form>
+</div>
+
+<ng-template #cargando>
+  <div class="text-center mt-5">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Cargando...</span>
+    </div>
+  </div>
+</ng-template>
